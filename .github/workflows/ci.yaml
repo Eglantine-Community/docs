@@ -37,14 +37,21 @@ jobs:
           path: .docs-source
 
       - name: Mount docs/ as content/
+        env:
+          SOURCE_REPO: ${{ github.event.client_payload.repository || 'Eglantine-Community/Eglantine' }}
+          SOURCE_REF: ${{ github.event.client_payload.ref || 'nx2' }}
         run: |
+          src=.docs-source/docs
+          if [ -z "$(find "$src" -name '*.mdx' -print -quit 2>/dev/null)" ]; then
+            echo "::error::$SOURCE_REPO@$SOURCE_REF has no documentation in docs/. Push the in-tree docs/ directory to that branch first."
+            exit 1
+          fi
           rm -rf content
-          cp -r .docs-source/docs content
+          cp -r "$src" content
           rm -rf .docs-source
+          echo "Mounted $(find content -name '*.mdx' | wc -l) pages from $SOURCE_REPO@$SOURCE_REF"
 
-      - uses: pnpm/action-setup@v6 # reads "packageManager" from package.json
-        with:
-          version: 10 # only if package.json has no packageManager field
+      - uses: pnpm/action-setup@v6 # version comes from "packageManager" in package.json
 
       - uses: actions/setup-node@v7
         with:
