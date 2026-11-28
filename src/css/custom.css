@@ -1,30 +1,130 @@
 /**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
+ * Eglantine docs theme. The palette is sampled from the flower logo: deep rose,
+ * blush petals, and a near-black centre.
  */
 
-/* You can override the default Infima variables here. */
 :root {
-  --ifm-color-primary: #2e8555;
-  --ifm-color-primary-dark: #29784c;
-  --ifm-color-primary-darker: #277148;
-  --ifm-color-primary-darkest: #205d3b;
-  --ifm-color-primary-light: #33925d;
-  --ifm-color-primary-lighter: #359962;
-  --ifm-color-primary-lightest: #3cad6e;
+  --ifm-color-primary: #c2185b;
+  --ifm-color-primary-dark: #ab154f;
+  --ifm-color-primary-darker: #a1134a;
+  --ifm-color-primary-darkest: #85103d;
+  --ifm-color-primary-light: #d42a6b;
+  --ifm-color-primary-lighter: #dd3a77;
+  --ifm-color-primary-lightest: #e8739b;
+  --ifm-color-primary-contrast-background: #fde8ee;
+  --ifm-color-primary-contrast-foreground: #6b0f2b;
+
+  --ifm-background-color: #fff8fa;
+  --ifm-background-surface-color: #fffdfd;
+  --ifm-navbar-background-color: rgba(255, 248, 250, 0.92);
+  --ifm-footer-background-color: #2a0f1a;
+  --ifm-footer-color: #f8e6ec;
+  --ifm-footer-link-color: #ffc0d2;
+  --ifm-footer-link-hover-color: #ffffff;
+  --ifm-footer-title-color: #ffffff;
+
+  --ifm-color-content: #2c1821;
+  --ifm-heading-color: #1d0e15;
+  --ifm-toc-border-color: #f0d2dc;
+  --ifm-hr-border-color: #f0d2dc;
+  --ifm-table-head-background: #fde8ee;
+  --ifm-table-border-color: #f0d2dc;
+  --ifm-code-background: #fbe9ef;
+  --ifm-code-color: #9e1b48;
+  --ifm-blockquote-border-color: #f2a6bd;
+
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --docusaurus-highlighted-code-line-bg: rgba(194, 24, 91, 0.1);
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --ifm-color-primary: #25c2a0;
-  --ifm-color-primary-dark: #21af90;
-  --ifm-color-primary-darker: #1fa588;
-  --ifm-color-primary-darkest: #1a8870;
-  --ifm-color-primary-light: #29d5b0;
-  --ifm-color-primary-lighter: #32d8b4;
-  --ifm-color-primary-lightest: #4fddbf;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+  --ifm-color-primary: #ff8fab;
+  --ifm-color-primary-dark: #ff7397;
+  --ifm-color-primary-darker: #ff668c;
+  --ifm-color-primary-darkest: #f43f6f;
+  --ifm-color-primary-light: #ffabc0;
+  --ifm-color-primary-lighter: #ffb8ca;
+  --ifm-color-primary-lightest: #ffd1dc;
+  --ifm-color-primary-contrast-background: #3a1320;
+  --ifm-color-primary-contrast-foreground: #ffd6e0;
+
+  --ifm-background-color: #140c10;
+  --ifm-background-surface-color: #1e1217;
+  --ifm-navbar-background-color: rgba(20, 12, 16, 0.92);
+  --ifm-footer-background-color: #0e070a;
+
+  --ifm-color-content: #f2e3e8;
+  --ifm-heading-color: #fff1f5;
+  --ifm-toc-border-color: #3a2029;
+  --ifm-hr-border-color: #3a2029;
+  --ifm-table-head-background: #2a151d;
+  --ifm-table-border-color: #3a2029;
+  --ifm-code-background: #2a151d;
+  --ifm-code-color: #ffabc0;
+  --ifm-blockquote-border-color: #7a2d46;
+
+  --docusaurus-highlighted-code-line-bg: rgba(255, 143, 171, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgba(194, 24, 91, 0.22);
+}
+
+[data-theme='dark'] ::selection {
+  background: rgba(255, 143, 171, 0.28);
+}
+
+.navbar {
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(194, 24, 91, 0.12);
+}
+
+[data-theme='dark'] .navbar {
+  box-shadow: 0 1px 0 rgba(255, 143, 171, 0.12);
+}
+
+.navbar__logo img {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.12);
+}
+
+[data-theme='dark'] .navbar__logo img {
+  box-shadow: 0 0 0 2px rgba(255, 143, 171, 0.18);
+}
+
+.navbar__search-input {
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 999px;
+  background-color: var(--ifm-background-surface-color);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.navbar__search-input:focus {
+  border-color: var(--ifm-color-primary);
+  box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.15);
+  outline: none;
+}
+
+[data-theme='dark'] .navbar__search-input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 143, 171, 0.18);
+}
+
+.footer {
+  background: linear-gradient(135deg, #2a0f1a 0%, #4a142b 100%);
+}
+
+.footer__title {
+  letter-spacing: 0.02em;
+}
+
+.markdown table thead tr {
+  background: var(--ifm-table-head-background);
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  border-radius: 6px;
 }
