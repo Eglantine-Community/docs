@@ -75,6 +75,7 @@ const sidebars: SidebarsConfig = {
           label: 'Advanced',
           items: [
             'user/Settings',
+            'user/UpdateManagement',
             'user/SteamROM',
             'user/Troubleshoot',
             'user/AlterDateTime',
