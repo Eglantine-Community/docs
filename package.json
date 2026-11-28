@@ -12,7 +12,8 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "sync-content": "rm -rf content && cp -r \"${DOCS_SOURCE:-../Emulator}/docs\" content"
   },
   "dependencies": {
     "@docusaurus/core": "3.10.2",

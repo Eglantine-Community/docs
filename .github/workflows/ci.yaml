@@ -1,8 +1,16 @@
+# Drop-in replacement for Eglantine-Community/docs .github/workflows/ci.yaml
+# The site shell stays here; the documentation content is checked out of
+# docs/ in Eglantine-Community/Eglantine at build time, so it is not stored
+# in this repository.
 name: Deploy
 on:
   push:
-    branches: [master]
+    branches: [master] # network/shell changes to the site itself
+  repository_dispatch:
+    types: [docs-updated] # sent by the docs-dispatch workflow in Eglantine
   workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * *' # daily rebuild in case a dispatch is missed
 
 permissions:
   contents: read
@@ -20,6 +28,19 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v7
+
+      - name: Check out the documentation content
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.event.client_payload.repository || 'Eglantine-Community/Eglantine' }}
+          ref: ${{ github.event.client_payload.ref || 'nx2' }}
+          path: .docs-source
+
+      - name: Mount docs/ as content/
+        run: |
+          rm -rf content
+          cp -r .docs-source/docs content
+          rm -rf .docs-source
 
       - uses: pnpm/action-setup@v6 # reads "packageManager" from package.json
         with:

@@ -41,7 +41,7 @@ const config: Config = {
           path: 'content',
           routeBasePath: '/',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/Eglantine-Community/docs/tree/master/',
+          editUrl: 'https://github.com/Eglantine-Community/Eglantine/tree/nx2/docs/',
           remarkPlugins: [],
           rehypePlugins: [],
         },
