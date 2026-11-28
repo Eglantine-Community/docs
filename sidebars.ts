@@ -16,6 +16,7 @@ const sidebars: SidebarsConfig = {
             'user/Basics',
             'user/Architectures',
             'user/CommandLine',
+            'user/GameFormats',
           ],
         },
         {
@@ -31,6 +32,8 @@ const sidebars: SidebarsConfig = {
           label: 'Graphics & Performance',
           items: [
             'user/Graphics',
+            'user/Performance',
+            'user/GpuTroubleshooting',
             'user/Native',
             'user/Orphaned',
           ],
@@ -58,6 +61,7 @@ const sidebars: SidebarsConfig = {
           label: 'Multiplayer',
           items: [
             'user/Multiplayer',
+            'user/MultiplayerTroubleshooting',
             'user/ServerHosting',
           ],
         },
@@ -76,6 +80,10 @@ const sidebars: SidebarsConfig = {
           items: [
             'user/Settings',
             'user/UpdateManagement',
+            'user/KnownGameIssues',
+            'user/GettingHelp',
+            'user/MacOS',
+            'user/LinuxPackaging',
             'user/SteamROM',
             'user/Troubleshoot',
             'user/AlterDateTime',
