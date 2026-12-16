@@ -79,21 +79,27 @@ html {
 }
 
 .navbar {
-  backdrop-filter: blur(14px);
   box-shadow: 0 1px 0 rgba(194, 24, 91, 0.12);
+}
+
+/* Blur a pseudo-element instead of the navbar itself: backdrop-filter on the
+   navbar makes it a containing block for the fixed mobile sidebar, collapsing
+   the drawer to the navbar's height. */
+.navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(14px);
+}
+
+.navbar-sidebar {
+  backdrop-filter: blur(14px);
 }
 
 [data-theme='dark'] .navbar {
   box-shadow: 0 1px 0 rgba(255, 143, 171, 0.12);
-}
-
-.navbar__logo img {
-  border-radius: 50%;
-  box-shadow: 0 0 0 2px rgba(194, 24, 91, 0.12);
-}
-
-[data-theme='dark'] .navbar__logo img {
-  box-shadow: 0 0 0 2px rgba(255, 143, 171, 0.18);
 }
 
 .navbar__search-input {
