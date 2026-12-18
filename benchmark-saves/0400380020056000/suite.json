@@ -1,0 +1,26 @@
+{
+  "baseline": "emulated",
+  "repeats": 1,
+  "cases": [
+    {
+      "id": "raiders-hideout-hub",
+      "title": "Splatoon Raiders",
+      "program_id": "0400380020056000",
+      "game": "SplatoonRaiders/SR.nup",
+      "expected_scene": "Hideout hub at the dock after loading the late-game save, with the X Menu and + Gear prompts visible",
+      "save": {"source": "scenes/hideout-hub/save", "target": "auto"},
+      "max_seconds": 360,
+      "timeout_s": 120,
+      "boot": [
+        {"wait_s": 45},
+        {"wait_text": "Menu", "timeout_s": 180, "steps": [
+          {"frames": 4, "buttons": ["ZL", "ZR"]},
+          {"frames": 120}
+        ]}
+      ],
+      "measure": [
+        {"frames": 600}
+      ]
+    }
+  ]
+}
