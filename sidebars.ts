@@ -139,6 +139,8 @@ const sidebars: SidebarsConfig = {
           label: 'NX2',
           items: [
             'nx2/debug-mcp',
+            'nx2/benchmarks',
+            'nx2/save-bank',
           ],
         },
         'dynarmic/README',
