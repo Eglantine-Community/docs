@@ -1,0 +1,19 @@
+{
+  "baseline": "emulated",
+  "repeats": 1,
+  "cases": [
+    {
+      "id": "hw-full-game-save",
+      "title": "Hyrule Warriors: Age of Imprisonment",
+      "program_id": "04003F40232DE000",
+      "game": "Hyrule Warriors Age of Imprisonment [04003F40232DE000].nup",
+      "expected_scene": "100% completion save; live starting scene not yet verified",
+      "save": {"source": "scenes/full-game-save/save", "target": "auto"},
+      "max_seconds": 360,
+      "timeout_s": 120,
+      "boot": [
+        {"wait_s": 45}
+      ]
+    }
+  ]
+}
