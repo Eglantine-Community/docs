@@ -1,11 +1,12 @@
 # Hyrule Warriors: Age of Imprisonment (`04003F40232DE000`)
 
-This suite contains a 100% completion `DATA.BIN` export. Open `suite.json` in
-the benchmark launcher and set **Games directory** to the directory containing
-the game file named in the case, or adjust `game` in a local copy of the suite.
+This suite contains a 100% completion `DATA.BIN` export and a route into the
+enemy horde on Striking North in Tanagar Canyon Temple. Open `suite.json` in the
+benchmark launcher and set **Games directory** to the directory containing
+`HyruleWarriorsAgeofImprisonment.nup`, or adjust `game` in a local copy of the
+suite if your filename differs.
 
-The case injects `scenes/full-game-save/save/` into an isolated NAND copy. The
-live starting scene, title/menu boot route, and game version have not been
-verified; the suite currently waits at boot before the default camera sweep.
-Check `start.png` and update the boot route before comparing performance
-results.
+The route waits for the title menu, loads **Continue**, selects the default
+Striking North mission, starts the battle, walks into the horde, and attacks for
+1020 presents. Game version, live starting view and the boot timing have not
+been verified on every update; check `start.png` before comparing results.
