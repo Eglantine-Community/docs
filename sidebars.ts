@@ -1,4 +1,7 @@
+import {existsSync} from 'node:fs';
 import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+
+const hasFirstRun = existsSync('content/user/FirstRun.mdx');
 
 const sidebars: SidebarsConfig = {
   docsSidebar: [
@@ -13,6 +16,7 @@ const sidebars: SidebarsConfig = {
           label: 'Getting Started',
           items: [
             'user/QuickStart',
+            ...(hasFirstRun ? ['user/FirstRun'] : []),
             'user/Basics',
             'user/Architectures',
             'user/CommandLine',
